@@ -12,6 +12,8 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     df["day_of_week"] = df["date"].dt.day_of_week
     df["is_weekend"] = df["day_of_week"].isin([5, 6]).astype(int)
     df["month"] = df["date"].dt.month
+        # heat spoils stock faster and changes what shoppers pick up
+    df["is_hot_day"] = (df["temperature_c"] > 28).astype(int)
     return df
 
 
